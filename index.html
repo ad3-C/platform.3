@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neuro Physiotherapy Expert | Stroke, Spinal Cord, Parkinson's Physiotherapy Functional Medicine</title>
+<meta name="description" content="Specialized Neuro Physiotherapy for Stroke, Spinal Cord Injury, Parkinson's, Nerve Disorders. Expert Physiotherapy Functional Medicine with personalized care.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { line-height: 1.6; color: #333; background: #f8f9fa; scroll-behavior: smooth; }
+
+/* Navbar */
+.navbar { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 15px 5%; position: sticky; top: 0; box-shadow: 0 2px 15px rgba(0,0,0,0.08); z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.6rem; font-weight: 800; color: #2c3e50; letter-spacing: -0.5px; }
+.logo span { color: #3498db; }
+.nav-links { display: flex; gap: 25px; list-style: none; }
+.nav-links a { text-decoration: none; color: #333; font-weight: 600; transition: 0.3s; font-size: 0.9rem; }
+.nav-links a:hover { color: #3498db; }
+
+/* Hamburger Menu Button */
+.hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; padding: 8px; border-radius: 5px; transition: background 0.3s; }
+.hamburger:hover { background: #f0f0f0; }
+.hamburger span { width: 28px; height: 3px; background: #2c3e50; border-radius: 3px; transition: all 0.3s ease; }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #3498db 100%); color: white; padding: 100px 5%; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>'); opacity: 0.5; }
+.hero-content { position: relative; z-index: 1; }
+.hero h1 { font-size: 3rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); font-weight: 800; }
+.hero p { font-size: 1.25rem; margin-bottom: 35px; max-width: 800px; margin-left: auto; margin-right: auto; opacity: 0.95; line-height: 1.8; }
+.hero-stats { display: flex; justify-content: center; gap: 50px; margin: 40px 0; flex-wrap: wrap; }
+.stat { text-align: center; padding: 15px 25px; background: rgba(255,255,255,0.1); border-radius: 12px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); }
+.stat-number { font-size: 2.8rem; font-weight: 800; display: block; color: #fff; }
+.stat-label { font-size: 0.9rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; }
+.btn { display: inline-block; padding: 16px 40px; background: #25D366; color: white; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5); background: #20bd5a; }
+.btn-secondary { background: white; color: #2c3e50; margin-left: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.btn-secondary:hover { background: #f8f9fa; color: #3498db; }
+
+/* Sections */
+section { padding: 80px 5%; }
+.section-title { text-align: center; font-size: 2.4rem; color: #2c3e50; margin-bottom: 15px; font-weight: 800; }
+.section-subtitle { text-align: center; color: #666; margin-bottom: 60px; font-size: 1.15rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+/* Conditions Grid */
+.conditions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.condition-card { background: white; padding: 40px 30px; border-radius: 16px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.4s ease; border-left: 5px solid #3498db; position: relative; overflow: hidden; }
+.condition-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+.condition-card.premium { border-left-color: #9b59b6; background: linear-gradient(to bottom, #ffffff, #faf5ff); }
+.condition-card.premium:hover { box-shadow: 0 15px 40px rgba(155, 89, 182, 0.2); }
+.condition-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+.condition-card h3 { color: #2c3e50; margin-bottom: 15px; font-size: 1.4rem; font-weight: 700; }
+.condition-card p { color: #666; line-height: 1.8; font-size: 0.95rem; }
+
+/* Treatment Approach */
+.approach { background: white; }
+.approach-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.approach-step { text-align: center; padding: 35px 25px; background: #f8f9fa; border-radius: 16px; transition: all 0.3s ease; border: 1px solid transparent; }
+.approach-step:hover { background: white; border-color: #3498db; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(52, 152, 219, 0.1); }
+.step-number { background: linear-gradient(135deg, #3498db, #2c3e50); color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3); }
+.approach-step h4 { color: #2c3e50; margin-bottom: 12px; font-size: 1.2rem; font-weight: 700; }
+.approach-step p { color: #666; font-size: 0.95rem; line-height: 1.7; }
+
+/* About */
+.about-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.about-img { background: linear-gradient(135deg, #2c3e50, #3498db); height: 400px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 6rem; box-shadow: 0 15px 40px rgba(52, 152, 219, 0.3); }
+.about-text h3 { color: #2c3e50; font-size: 2rem; margin-bottom: 20px; font-weight: 800; }
+.about-text p { margin-bottom: 15px; color: #555; line-height: 1.8; font-size: 1.05rem; }
+.qualifications { background: linear-gradient(135deg, #e3f2fd, #f8f9fa); padding: 25px; border-radius: 12px; margin: 25px 0; border-left: 4px solid #3498db; }
+.qualifications h4 { color: #2c3e50; margin-bottom: 15px; font-size: 1.1rem; font-weight: 700; }
+.qualifications ul { list-style: none; padding-left: 0; }
+.qualifications li { padding: 8px 0; color: #2c3e50; font-weight: 600; font-size: 1.05rem; }
+.qualifications li:before { content: "✓ "; color: #25D366; font-weight: 900; margin-right: 10px; font-size: 1.2rem; }
+
+/* Research Section */
+.research { background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%); }
+.research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.research-card { background: white; padding: 35px 25px; border-radius: 16px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.06); transition: all 0.4s ease; border-top: 4px solid #3498db; position: relative; overflow: hidden; }
+.research-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); border-top-color: #2c3e50; }
+.research-icon { font-size: 3rem; margin-bottom: 18px; display: block; }
+.research-card h3 { color: #2c3e50; margin-bottom: 12px; font-size: 1.3rem; font-weight: 700; }
+.research-card p { color: #666; line-height: 1.7; font-size: 0.95rem; }
+.research-cta { max-width: 900px; margin: 50px auto 0; text-align: center; background: white; padding: 35px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); border-left: 5px solid #25D366; }
+.research-cta h4 { color: #2c3e50; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700; }
+.research-cta p { color: #555; margin-bottom: 15px; font-size: 1rem; line-height: 1.8; }
+.research-cta .vision-statement { font-style: italic; color: #2c3e50; font-size: 1.05rem; padding: 20px; background: linear-gradient(135deg, #e3f2fd, #f8f9fa); border-radius: 10px; margin: 20px 0; line-height: 1.9; border-left: 4px solid #3498db; text-align: left; }
+
+/* Innovation Platform - ELITE INDUSTRIAL SECTION */
+.innovation-platform { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); color: white; position: relative; overflow: hidden; }
+.innovation-platform::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 10% 20%, rgba(243, 156, 18, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(52, 152, 219, 0.08) 0%, transparent 40%); }
+.innovation-content { position: relative; z-index: 1; }
+.innovation-platform .section-title { color: white; }
+.innovation-platform .section-subtitle { color: rgba(255,255,255,0.8); }
+.innovation-intro { max-width: 950px; margin: 0 auto 50px; text-align: center; padding: 35px; background: rgba(255,255,255,0.03); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
+.innovation-intro p { font-size: 1.1rem; line-height: 1.9; color: rgba(255,255,255,0.9); }
+.pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+.pillar-card { background: rgba(255,255,255,0.04); padding: 35px 25px; border-radius: 16px; text-align: center; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease; position: relative; overflow: hidden; }
+.pillar-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.07); border-color: rgba(243, 156, 18, 0.4); box-shadow: 0 15px 40px rgba(243, 156, 18, 0.1); }
+.pillar-icon { font-size: 3.5rem; margin-bottom: 18px; display: block; }
+.pillar-card h3 { color: #f39c12; margin-bottom: 12px; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+.pillar-card p { color: rgba(255,255,255,0.85); line-height: 1.7; font-size: 0.95rem; }
+.pillar-level { display: inline-block; margin-top: 18px; padding: 6px 16px; background: rgba(243, 156, 18, 0.15); color: #f39c12; border-radius: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; border: 1px solid rgba(243, 156, 18, 0.3); text-transform: uppercase; }
+.platform-vision { max-width: 1000px; margin: 60px auto 0; background: linear-gradient(135deg, rgba(243, 156, 18, 0.1), rgba(52, 152, 219, 0.1)); padding: 45px; border-radius: 20px; border: 2px solid rgba(243, 156, 18, 0.25); text-align: center; }
+.platform-vision h3 { color: #f39c12; font-size: 1.6rem; margin-bottom: 20px; font-weight: 800; }
+.platform-vision p { color: rgba(255,255,255,0.95); font-size: 1.1rem; line-height: 1.9; margin-bottom: 25px; }
+.platform-cta { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 25px; }
+.platform-cta .btn-gold { background: linear-gradient(135deg, #f39c12, #e67e22); box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4); }
+.platform-cta .btn-gold:hover { background: linear-gradient(135deg, #e67e22, #d35400); box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5); }
+
+/* Contact */
+.contact { background: linear-gradient(to bottom, #f8f9fa, #ffffff); }
+.contact-container { max-width: 700px; margin: 0 auto; background: white; padding: 45px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.03); }
+.form-group { margin-bottom: 22px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: #2c3e50; font-size: 0.95rem; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px; border: 2px solid #e8ecf1; border-radius: 10px; font-size: 1rem; transition: all 0.3s ease; background: #fafbfc; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #3498db; background: white; box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Math Puzzle Styling */
+.math-puzzle-box { background: linear-gradient(135deg, #e3f2fd, #f8f9fa); border: 2px solid #3498db; border-radius: 12px; padding: 25px; margin-bottom: 25px; text-align: center; }
+.math-question { font-size: 1.5rem; font-weight: 800; color: #2c3e50; margin-bottom: 15px; }
+.math-input-wrapper { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; }
+.math-input { width: 120px; padding: 12px; font-size: 1.3rem; font-weight: 700; text-align: center; border: 2px solid #3498db; border-radius: 10px; }
+.math-refresh-btn { padding: 12px 20px; background: #3498db; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; }
+.math-refresh-btn:hover { background: #2980b9; transform: translateY(-2px); }
+.math-error { color: #e74c3c; font-size: 0.95rem; margin-top: 12px; font-weight: 600; display: none; }
+
+/* Consent Checkboxes Styling */
+.consent-box { background: #f8f9fa; border: 1px solid #e8ecf1; border-radius: 10px; padding: 20px; margin-bottom: 25px; }
+.consent-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; cursor: pointer; }
+.consent-item:last-child { margin-bottom: 0; }
+.consent-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 3px; accent-color: #3498db; cursor: pointer; flex-shrink: 0; }
+.consent-item span { font-size: 0.95rem; color: #444; line-height: 1.5; }
+.consent-item strong { color: #2c3e50; }
+.mandatory-star { color: #e74c3c; font-weight: bold; margin-left: 4px; }
+
+.submit-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; border: none; border-radius: 10px; font-size: 1.15rem; font-weight: 800; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); margin-top: 10px; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); }
+.submit-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Footer */
+footer { background: #1a252f; color: white; padding: 50px 5% 25px; text-align: center; }
+footer h3 { margin-bottom: 20px; font-size: 1.5rem; font-weight: 700; }
+.footer-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin: 25px 0; }
+.footer-info div { display: flex; align-items: center; gap: 10px; font-size: 1rem; opacity: 0.9; }
+
+/* WhatsApp Floating Button */
+.whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; text-decoration: none; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); z-index: 999; animation: pulse 2s infinite; transition: transform 0.3s; }
+.whatsapp-float:hover { transform: scale(1.1); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow: 0 0 0 20px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links { 
+    display: none; 
+    position: absolute; 
+    top: 100%; 
+    left: 0; 
+    right: 0; 
+    background: white; 
+    flex-direction: column; 
+    padding: 20px; 
+    gap: 0; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-links.active { display: flex; max-height: 600px; padding: 20px; }
+  .nav-links li { width: 100%; border-bottom: 1px solid #f0f0f0; }
+  .nav-links li:last-child { border-bottom: none; }
+  .nav-links a { display: block; padding: 15px 10px; font-size: 1rem; }
+  .nav-links a:hover { background: #f8f9fa; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 1.1rem; }
+  .hero-stats { gap: 20px; }
+  .stat-number { font-size: 2.2rem; }
+  .about-container { grid-template-columns: 1fr; }
+  .btn-secondary { margin-left: 0; margin-top: 15px; display: block; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-container { padding: 30px 20px; }
+  .math-input-wrapper { flex-direction: column; }
+  .math-input { width: 100%; }
+  .innovation-intro { padding: 25px 20px; }
+  .platform-vision { padding: 30px 20px; }
+  .platform-vision h3 { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">Neuro<span>Physio</span></div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#conditions">Conditions</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#innovation">Innovation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>🧠 Expert Neuro Physiotherapy</h1>
+    <p>Specialized Physiotherapy Functional Medicine for neurological conditions. Regain mobility, independence, and quality of life with evidence-based neuro physiotherapy.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Patients Treated</span></div>
+      <div class="stat"><span class="stat-number">10+</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat"><span class="stat-number">95%</span><span class="stat-label">Success Rate</span></div>
+    </div>
+    <a href="https://wa.me/919460478368?text=Hello%20Dr.%20I%20need%20neuro%20physiotherapy%20consultation" class="btn" target="_blank">💬 WhatsApp Inquiry</a>
+    <a href="#contact" class="btn btn-secondary">📞 Book Appointment</a>
+  </div>
+</section>
+
+<!-- Neuro Conditions -->
+<section id="conditions">
+  <h2 class="section-title">Neurological Conditions We Treat</h2>
+  <p class="section-subtitle">Specialized care for complex neurological disorders</p>
+  <div class="conditions-grid">
+    <div class="condition-card">
+      <div class="condition-icon">🧠</div>
+      <h3>Stroke Physiotherapy Functional Medicine</h3>
+      <p>Comprehensive post-stroke recovery programs focusing on motor function, balance, coordination, and activities of daily living. Evidence-based techniques like NDT, PNF, and constraint-induced movement therapy.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">⚡</div>
+      <h3>Spinal Cord Injury</h3>
+      <p>Specialized Physiotherapy Functional Medicine for paraplegia and quadriplegia. Focus on maximizing independence, wheelchair mobility, transfers, and preventing complications. Advanced techniques for functional recovery.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">🤲</div>
+      <h3>Parkinson's Disease</h3>
+      <p>LSVT BIG certified therapy to improve movement amplitude, balance, and gait. Specialized exercises to manage tremors, rigidity, and bradykinesia. Improve quality of life and independence.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">🦴</div>
+      <h3>Multiple Sclerosis (MS)</h3>
+      <p>Personalized Physiotherapy Functional Medicine to manage fatigue, improve mobility, and maintain function. Energy conservation techniques, balance training, and adaptive strategies for daily activities.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">🧬</div>
+      <h3>Peripheral Neuropathy</h3>
+      <p>Treatment for nerve damage causing numbness, tingling, and weakness. Sensory re-education, balance training, and exercises to improve nerve function and prevent falls.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">🎯</div>
+      <h3>Traumatic Brain Injury (TBI)</h3>
+      <p>Comprehensive Physiotherapy Functional Medicine for cognitive and physical recovery. Focus on memory, attention, motor control, balance, and return to daily activities and work.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">💪</div>
+      <h3>Cerebral Palsy</h3>
+      <p>Specialized pediatric and adult care focusing on improving motor function, preventing contractures, and maximizing independence. Adaptive equipment training and family education.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">🏃</div>
+      <h3>Guillain-Barré Syndrome</h3>
+      <p>Physiotherapy Functional Medicine during and after acute phase. Focus on regaining strength, improving endurance, and returning to normal activities. Respiratory therapy if needed.</p>
+    </div>
+    <div class="condition-card">
+      <div class="condition-icon">🧘</div>
+      <h3>Vertigo & Balance Disorders</h3>
+      <p>Vestibular Physiotherapy Functional Medicine for dizziness, vertigo, and balance problems. Canalith repositioning, gaze stabilization exercises, and balance training to prevent falls.</p>
+    </div>
+    <div class="condition-card premium">
+      <div class="condition-icon">🏆</div>
+      <h3>NeuroSports Performance</h3>
+      <p>Advanced Physiotherapy Functional Medicine for athletes with neurological or complex neuromuscular conditions. Optimize reaction time, coordination, and ensure a safe, high-performance return to competitive sports.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Treatment Approach -->
+<section class="approach" id="approach">
+  <h2 class="section-title">Our Treatment Approach</h2>
+  <p class="section-subtitle">Evidence-based, patient-centered care</p>
+  <div class="approach-container">
+    <div class="approach-step">
+      <div class="step-number">1</div>
+      <h4>Comprehensive Assessment</h4>
+      <p>Detailed evaluation of your condition, medical history, and functional limitations to understand your unique needs.</p>
+    </div>
+    <div class="approach-step">
+      <div class="step-number">2</div>
+      <h4>Personalized Plan</h4>
+      <p>Custom treatment plan designed around your goals, condition severity, and lifestyle requirements.</p>
+    </div>
+    <div class="approach-step">
+      <div class="step-number">3</div>
+      <h4>Evidence-Based Therapy</h4>
+      <p>Latest research-backed techniques including NDT, PNF, Bobath, LSVT BIG, and advanced neuro-Physiotherapy Functional Medicine methods.</p>
+    </div>
+    <div class="approach-step">
+      <div class="step-number">4</div>
+      <h4>Continuous Monitoring</h4>
+      <p>Regular progress tracking and plan adjustments to ensure optimal recovery and goal achievement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-img">👨‍⚕️</div>
+    <div class="about-text">
+      <h3>Neuro Physiotherapy Specialist</h3>
+      <p>With over <strong>10+ years of specialized experience</strong> in neurophysiotherapy, I am dedicated to helping patients recover from neurological conditions and regain their independence.</p>
+      <p>My approach combines the latest evidence-based techniques with compassionate, patient-centered care. Every treatment plan is tailored to your unique needs and goals, ensuring the best possible outcomes.</p>
+      <div class="qualifications">
+        <h4>Experience</h4>
+        <ul>
+          <li>500+ Neuro Patients Successfully Treated</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Activities -->
+<section class="research" id="research">
+  <h2 class="section-title">Research Activities</h2>
+  <p class="section-subtitle">Advancing the science of neuro physiotherapy through research, mentorship, and academic collaboration</p>
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="research-icon">🎓</div>
+      <h3>Mentorship Program</h3>
+      <p>Guiding the next generation of Physiotherapy Specialists through structured mentorship, clinical supervision, post-doctoral guidance, and career development for BPT, MPT, and PhD scholars, along with young professionals.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">📚</div>
+      <h3>Research Publications</h3>
+      <p>Contributing to evidence-based practice through peer-reviewed research papers, case studies, and clinical outcome documentation in national and international journals.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🤝</div>
+      <h3>Academic Collaborations</h3>
+      <p>Partnering with universities, medical colleges, and research institutions to conduct collaborative studies and advance neurological science.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">💡</div>
+      <h3>Clinical Case Studies</h3>
+      <p>Documenting complex neurological cases with anonymized patient data to build a knowledge repository that informs treatment protocols and improves clinical outcomes.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🏫</div>
+      <h3>Workshops & CME Programs</h3>
+      <p>Organizing and conducting continuing medical education workshops, hands-on training sessions, and knowledge-sharing seminars for physiotherapy professionals.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🔬</div>
+      <h3>Ongoing Clinical Research</h3>
+      <p>Actively engaged in ongoing research projects exploring innovative Physiotherapy Functional Medicine techniques for stroke recovery, Parkinson's management, and neuroplasticity.</p>
+    </div>
+  </div>
+  <div class="research-cta">
+    <h4>🌟 Our Vision</h4>
+    <div class="vision-statement">
+      "Our mission is to translate advanced research into practical treatment that helps patients live through challenges with evidence-based suggestions and personalized guidance. We strive to restore energy and accelerate recovery — contributing to a world where every individual can thrive with vitality and purpose."
+    </div>
+    <p>Whether you are a student seeking guidance, a researcher exploring collaboration, or an institution looking for academic partnerships — we welcome meaningful connections that advance the field of neuro physiotherapy and touch real lives.</p>
+    <a href="https://wa.me/919460478368?text=Hello%20Dr.%20I%20am%20interested%20in%20research%20collaboration%20or%20mentorship%20opportunities" class="btn" target="_blank">💬 Discuss on WhatsApp</a>
+  </div>
+</section>
+
+<!-- NEW: Industrial Innovation & Technological Production Platform -->
+<section class="innovation-platform" id="innovation">
+  <div class="innovation-content">
+    <h2 class="section-title">🚀 Industrial Innovation & Technological Production Platform</h2>
+    <p class="section-subtitle">From laboratory insights to global manufacturing: Building the future of neuro-rehabilitation through technology, enterprise, and scalable infrastructure.</p>
+    
+    <div class="innovation-intro">
+      <p>Research does not end at the university gate; it evolves into a dynamic <strong style="color: #f39c12;">industrial ecosystem</strong>. This platform is designed to transform clinical insights into tangible products, scalable services, and sustainable businesses. By integrating cutting-edge technology, rigorous manufacturing standards, and ethical distribution models, we are building a comprehensive framework where innovation meets real-world impact.</p>
+    </div>
+    
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">🤖</div>
+        <h3>AI & Technological Advancement</h3>
+        <p>Integrating Artificial Intelligence, machine learning, and emerging technologies to design smart diagnostic tools, predictive recovery models, and next-generation automated therapeutic devices.</p>
+        <span class="pillar-level">TECHNOLOGY</span>
+      </div>
+      
+      <div class="pillar-card">
+        <div class="pillar-icon">🔬</div>
+        <h3>Practical R&D & Experimental Labs</h3>
+        <p>A dedicated physical and digital laboratory environment where theoretical insights undergo rigorous practical experiments. From initial prototyping to validation, ensuring concepts evolve into viable, final product forms.</p>
+        <span class="pillar-level">EXPERIMENTATION</span>
+      </div>
+      
+      <div class="pillar-card">
+        <div class="pillar-icon">🏭</div>
+        <h3>Manufacturing & Service Development</h3>
+        <p>Transforming validated prototypes into scalable manufacturing processes and comprehensive service models. Bridging the gap between clinical research and industrial production to bring novel products to market.</p>
+        <span class="pillar-level">PRODUCTION</span>
+      </div>
+      
+      <div class="pillar-card">
+        <div class="pillar-icon">🌐</div>
+        <h3>Ethical Business & Network Expansion</h3>
+        <p>Developing sustainable business ecosystems, including structured Multi-Level Marketing (MLM) and network distribution frameworks, to exponentially scale product reach while empowering independent entrepreneurs.</p>
+        <span class="pillar-level">ENTERPRISE</span>
+      </div>
+      
+      <div class="pillar-card">
+        <div class="pillar-icon">⚖️</div>
+        <h3>Standards, Tools & Frameworks</h3>
+        <p>Establishing rigorous industry standards, proprietary techniques, and compliance frameworks. Ensuring every tool, methodology, and product meets the highest benchmarks of safety, efficacy, and global regulatory approval.</p>
+        <span class="pillar-level">COMPLIANCE</span>
+      </div>
+      
+      <div class="pillar-card">
+        <div class="pillar-icon">📈</div>
+        <h3>Infrastructure, Employment & Disbursement</h3>
+        <p>Driving macroeconomic impact through physical and digital infrastructure growth, creating high-quality employment opportunities, and establishing transparent funding and disbursement models to sustain long-term development.</p>
+        <span class="pillar-level">GROWTH</span>
+      </div>
+    </div>
+    
+    <div class="platform-vision">
+      <h3>🌟 The Next Chapter of Neuro Physiotherapy</h3>
+      <p>This platform is not just about conducting research — it is about <strong>building an industrial movement</strong>. From the laboratory bench to the global market, we are creating an ecosystem where every piece of evidence gathered and every innovation discovered serves a higher purpose. By merging AI, ethical network expansion, rigorous manufacturing, and practical experimentation, we are establishing new paradigms in technological production, infrastructure growth, and meaningful employment.</p>
+      <div class="platform-cta">
+        <a href="https://wa.me/919460478368?text=Hello%20Dr.%20I%20am%20interested%20in%20the%20Industrial%20Innovation%20%26%20Production%20Platform" class="btn btn-gold" target="_blank">💎 Join the Industrial Movement</a>
+        <a href="#contact" class="btn btn-secondary">📞 Explore Collaboration</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <h2 class="section-title">Book Your Neuro Physiotherapy Consultation</h2>
+  <p class="section-subtitle">Fill the form below and we'll contact you on WhatsApp within 24 hours</p>
+  <div class="contact-container">
+    <form id="consultationForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Patient Name *</label>
+          <input type="text" id="name" required placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Age *</label>
+          <input type="number" id="age" required placeholder="Age" min="1" max="120">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="city" required placeholder="Your city">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Neurological Condition *</label>
+        <select id="condition" required>
+          <option value="">Select condition</option>
+          <option>Stroke</option>
+          <option>Spinal Cord Injury</option>
+          <option>Parkinson's Disease</option>
+          <option>Multiple Sclerosis</option>
+          <option>Peripheral Neuropathy</option>
+          <option>Traumatic Brain Injury</option>
+          <option>Cerebral Palsy</option>
+          <option>Guillain-Barré Syndrome</option>
+          <option>Vertigo / Balance Disorder</option>
+          <option>NeuroSports Injury / Performance</option>
+          <option>Other Neurological Condition</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Duration of Problem *</label>
+        <select id="duration" required>
+          <option value="">Select duration</option>
+          <option>Less than 1 month</option>
+          <option>1-3 months</option>
+          <option>3-6 months</option>
+          <option>6-12 months</option>
+          <option>More than 1 year</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe Your Symptoms & Medical History</label>
+        <textarea id="message" placeholder="Please describe your main symptoms, any surgeries, current medications, and what difficulties you're facing in daily activities..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Preferred Consultation Type</label>
+        <select id="consultationType">
+          <option value="Center Visit">Center Visit</option>
+          <option value="Home Visit">Home Visit</option>
+          <option value="Online Consultation">Online Consultation</option>
+        </select>
+      </div>
+
+      <!-- MATH PUZZLE VERIFICATION -->
+      <div class="math-puzzle-box">
+        <p style="font-weight: 700; color: #2c3e50; margin-bottom: 10px;">🔒 Security Verification</p>
+        <p id="math-question" class="math-question"></p>
+        <div class="math-input-wrapper">
+          <input type="number" id="math-answer" class="math-input" required placeholder="Answer">
+          <button type="button" onclick="generateMathPuzzle()" class="math-refresh-btn">🔄 New Question</button>
+        </div>
+        <p id="math-error" class="math-error">⚠️ Incorrect answer. Please try again.</p>
+      </div>
+
+      <!-- LEGAL & CONSENT SECTION -->
+      <div class="consent-box">
+        <div class="consent-item">
+          <input type="checkbox" id="medicolegalConsent" required>
+          <span>This online inquiry is not valid for medicolegal purposes.<span class="mandatory-star">*</span></span>
+        </div>
+        <div class="consent-item">
+          <input type="checkbox" id="researchConsent">
+          <span>I voluntarily consent to my anonymized clinical data being used for future research, case studies, and quality improvement purposes. (Optional)</span>
+        </div>
+      </div>
+      
+      <button type="submit" class="submit-btn">📱 Send Secure Enquiry via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <h3>NeuroPhysio - Specialized Neuro Physiotherapy Functional Medicine</h3>
+  <div class="footer-info">
+    <div>📞 +91 94604 78368</div>
+    <div>💬 WhatsApp Available</div>
+    <div>🕐 Mon-Sat: 9 AM - 8 PM</div>
+  </div>
+  <p style="margin-top:25px; opacity:0.7; font-size: 0.9rem;">© 2026 NeuroPhysio. All rights reserved. | Secured Verification | Specialized Neuro Physiotherapy Functional Medicine Care</p>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919460478368?text=Hello%20Dr.%20I%20need%20neuro%20physiotherapy%20consultation" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+const WHATSAPP_NUMBER = "919460478368";
+
+// Hamburger Menu Toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', function() {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+document.addEventListener('click', function(event) {
+  if (!event.target.closest('.navbar')) {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  }
+});
+
+// Math Puzzle Variables
+let mathAnswer = 0;
+function generateMathPuzzle() {
+  const operators = ['+', '-'];
+  const operator = operators[Math.floor(Math.random() * operators.length)];
+  const num1 = Math.floor(Math.random() * 15) + 5;
+  const num2 = Math.floor(Math.random() * 10) + 1;
+  if (operator === '-' && num2 > num1) {
+    mathAnswer = num1 + num2;
+    document.getElementById('math-question').textContent = `What is ${num1} + ${num2}?`;
+  } else {
+    mathAnswer = eval(`${num1} ${operator} ${num2}`);
+    document.getElementById('math-question').textContent = `What is ${num1} ${operator} ${num2}?`;
+  }
+  document.getElementById('math-answer').value = '';
+  document.getElementById('math-error').style.display = 'none';
+}
+generateMathPuzzle();
+
+// Form Submit Handler
+document.getElementById('consultationForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const userAnswer = parseInt(document.getElementById('math-answer').value);
+  if (userAnswer !== mathAnswer) {
+    document.getElementById('math-error').style.display = 'block';
+    generateMathPuzzle();
+    document.getElementById('math-answer').focus();
+    return;
+  }
+  
+  const name = document.getElementById('name').value;
+  const age = document.getElementById('age').value;
+  const phone = document.getElementById('phone').value;
+  const city = document.getElementById('city').value;
+  const condition = document.getElementById('condition').value;
+  const duration = document.getElementById('duration').value;
+  const message = document.getElementById('message').value;
+  const consultationType = document.getElementById('consultationType').value;
+  const medicolegalConsent = document.getElementById('medicolegalConsent').checked ? "✅ Yes, Acknowledged" : "❌ No";
+  const researchConsent = document.getElementById('researchConsent').checked ? "✅ Yes, Opted-in" : "❌ No";
+  
+  const whatsappMessage = `*🔒 Secure Neuro Physiotherapy Enquiry*%0A%0A*Patient Details:*%0A• Name: ${name}%0A• Age: ${age} years%0A• Phone: ${phone}%0A• City: ${city}%0A%0A*Condition:*%0A• Problem: ${condition}%0A• Duration: ${duration}%0A%0A*Symptoms & History:*%0A${message || 'Not specified'}%0A%0A*Consultation Type:* ${consultationType}%0A%0A*Legal & Consents:*%0A• Medicolegal Disclaimer: ${medicolegalConsent}%0A• Research Consent: ${researchConsent}%0A%0APlease contact me for appointment.`;
+  
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`, '_blank');
+});
+</script>
+
+</body>
+</html>
